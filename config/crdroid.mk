@@ -35,7 +35,7 @@ PRODUCT_PACKAGES += \
 
 # Extra packages
 PRODUCT_PACKAGES += \
-    crDroidMusic \
+    Eleven \
     crDroidThemesStub \
     ThemePicker \
     OmniJaws \
