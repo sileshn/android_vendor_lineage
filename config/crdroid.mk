@@ -42,7 +42,8 @@ PRODUCT_PACKAGES += \
     OmniStyle \
     MatLog \
     QuickAccessWallet \
-    StitchImage
+    StitchImage \
+	Recorder
 
 # Fonts
 PRODUCT_PACKAGES += \
