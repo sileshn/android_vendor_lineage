@@ -59,6 +59,12 @@
         <item>com.android.systemui</item>
         <!-- Tethering -->
         <item>com.android.networkstack.tethering</item>
+        <!-- PrintSpooler -->
+        <item>com.android.printspooler</item>
+        <!-- Settings Intelligence -->
+        <item>com.google.android.settings.intelligence</item>
+        <!-- Cellbroadcastservice -->
+        <item>com.android.cellbroadcastservice</item>
     </string-array>
 
     <!-- Set this to true to enable the platform's auto-power-save modes like doze and
