@@ -7,12 +7,23 @@ PRODUCT_SIZE := full
 $(call inherit-product-if-exists, external/google-fonts/lato/fonts.mk)
 $(call inherit-product-if-exists, external/google-fonts/rubik/fonts.mk)
 
+# Apps
+PRODUCT_PACKAGES += \
+    Aperture \
+    Eleven \
+    Etar \
+    Profiles \
+    Recorder \
+    Seedvault
+
+ifneq ($(TARGET_EXCLUDES_AUDIOFX),true)
+PRODUCT_PACKAGES += \
+    AudioFX
+endif
+
 # Fonts
 PRODUCT_PACKAGES += \
     fonts_customization.xml \
     LineageLatoFont \
     LineageRubikFont
 
-# Recorder
-PRODUCT_PACKAGES += \
-    Recorder

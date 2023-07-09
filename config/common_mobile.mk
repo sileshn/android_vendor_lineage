@@ -15,17 +15,8 @@ PRODUCT_PACKAGES += \
 # Lineage packages
 PRODUCT_PACKAGES += \
     Backgrounds \
-    Eleven \
-    Etar \
     Jelly \
-    Profiles \
-    Seedvault \
     WeatherProvider
-
-ifeq ($(TARGET_INCLUDES_AUDIOFX),true)
-PRODUCT_PACKAGES += \
-    AudioFX
-endif
 
 ifeq ($(PRODUCT_TYPE), go)
 PRODUCT_PACKAGES += \
