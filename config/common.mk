@@ -187,7 +187,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     vendor/lineage/prebuilt/common/etc/init/init.openssh.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/init.openssh.rc
-
+	
 # rsync
 PRODUCT_PACKAGES += \
     rsync
@@ -246,6 +246,10 @@ CUSTOM_LOCALES += \
     gd_GB \
     cy_GB \
     fur_IT
+	
+# Weather
+PRODUCT_PACKAGES += \
+    OmniJaws
 
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/crowdin/overlay
 PRODUCT_PACKAGE_OVERLAYS += vendor/crowdin/overlay
