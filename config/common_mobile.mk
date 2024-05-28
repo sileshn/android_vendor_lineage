@@ -37,6 +37,10 @@ endif
 
 PRODUCT_PACKAGES += \
     Launcher3Overlay
+	
+#Build changelog
+PRODUCT_PACKAGES += \
+    Changelog.txt
 
 # Charger
 PRODUCT_PACKAGES += \
