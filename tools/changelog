@@ -1,0 +1,29 @@
+#!/bin/sh
+
+if [ -f $1 ];
+then
+    rm -f $1
+fi
+
+for i in $(seq 7);
+do
+export After_Date=`/usr/bin/date --date="$i days ago" +%F`
+k=$(expr $i - 1)
+export Until_Date=`/usr/bin/date --date="$k days ago" +%F`
+echo "====================" >> $1;
+echo "     $Until_Date    " >> $1;
+echo "====================" >> $1;
+while read path;
+do
+    # https://www.cyberciti.biz/faq/unix-linux-bash-script-check-if-variable-is-empty/
+    Git_log=`git --git-dir ./${path}/.git log --after=$After_Date --until=$Until_Date --pretty=tformat:"%h  %s  [%an]" --abbrev-commit --abbrev=7`
+        [ -n "$Git_log" ] && {
+            printf '\n   * '; echo "$path"
+            echo "$Git_log"
+        } >> $1;
+done < ./.repo/project.list;
+
+echo "" >> $1;
+done
+
+sed -i 's/[/]$//' $1
