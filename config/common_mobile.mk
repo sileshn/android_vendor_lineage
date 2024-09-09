@@ -95,3 +95,8 @@ PRODUCT_PACKAGES += \
     LineageBlackTheme \
     ThemePicker \
     ThemesStub
+	
+# Personal Apps
+PRODUCT_PACKAGES += \
+    Notes \
+    PdfViewer
