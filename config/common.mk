@@ -164,6 +164,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     SimpleDeviceConfig \
     SimpleSettingsConfig
+    
+# Config
+PRODUCT_PACKAGES += \
+    LMOFreeform \
+    LMOFreeformSidebar
 
 # Extra tools in Lineage
 PRODUCT_PACKAGES += \
