@@ -22,3 +22,8 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 # Extra packages
 PRODUCT_PACKAGES += \
     MatLog
+
+#LMO Freeform app and sidebar
+PRODUCT_PACKAGES += \
+    LMOFreeform \
+    LMOFreeformSidebar
