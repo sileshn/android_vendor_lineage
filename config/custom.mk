@@ -4,6 +4,7 @@ PRODUCT_PACKAGES += \
 
 # Extra packages
 PRODUCT_PACKAGES += \
+    AvatarPicker \
     MatLog
 
 # Disable touch video heatmap to reduce latency, motion jitter, and CPU usage
