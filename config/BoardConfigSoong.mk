@@ -50,6 +50,10 @@ lineage_charger_density := mono
 endif
 $(call soong_config_set,lineage_charger,density,$(lineage_charger_density))
 
+ifneq ($(TARGET_CAMERA_PACKAGE_NAME),)
+    $(error TARGET_CAMERA_PACKAGE_NAME is deprecated, please migrate to soong_config_set,camera,package_name)
+endif
+
 # Libui
 ifneq ($(TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS),)
     $(call soong_config_set,libui,additional_gralloc_10_usage_bits,$(TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS))
