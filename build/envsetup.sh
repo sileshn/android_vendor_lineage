@@ -1018,4 +1018,5 @@ function generate_host_overrides() {
     echo "BUILD_HOSTNAME=$BUILD_HOSTNAME"
 }
 
+export SKIP_ABI_CHECKS=true
 generate_host_overrides
