@@ -170,6 +170,7 @@ PRODUCT_PACKAGES += \
 endif
 
 PRODUCT_PACKAGES += \
+    BatteryStatsViewer \
     LineageSettingsProvider \
     Updater
 
