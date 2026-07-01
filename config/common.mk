@@ -166,6 +166,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Extra tools in Lineage
 PRODUCT_PACKAGES += \
+    AppDataBackup \
     bash \
     curl \
     getcap \
