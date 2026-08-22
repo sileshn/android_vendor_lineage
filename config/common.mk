@@ -13,6 +13,9 @@ PRODUCT_BRAND ?= LineageOS
 # Don't dexpreopt prebuilts. (For GMS).
 DONT_DEXPREOPT_PREBUILTS := true
 
+# Relax library check
+RELAX_USES_LIBRARY_CHECK=true
+
 ifeq ($(PRODUCT_GMS_CLIENTID_BASE),)
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.com.google.clientidbase=android-google
