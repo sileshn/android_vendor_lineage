@@ -38,8 +38,8 @@ endif
 
 PRODUCT_PACKAGES += \
     Launcher3Overlay
-	
-#Build changelog
+
+# Build changelog
 PRODUCT_PACKAGES += \
     Changelog.txt
 
