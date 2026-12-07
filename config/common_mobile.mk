@@ -91,3 +91,7 @@ PRODUCT_PACKAGES += \
     LineageBlackTheme \
     ThemePicker \
     ThemesStub
+
+# Weather
+PRODUCT_PACKAGES += \
+    OmniJaws
