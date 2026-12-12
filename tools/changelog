@@ -1,29 +1,35 @@
 #!/bin/sh
+# Usage: changelog <output-file>
+# Writes the last CHANGELOG_DAYS (default 7) days of non-merge commits,
+# newest day first, grouped by project. One git call per project.
 
-if [ -f $1 ];
-then
-    rm -f $1
-fi
+out=$1
+days=${CHANGELOG_DAYS:-7}
+since=$(date --date="$((days - 1)) days ago" +%F)
+tmp=$(mktemp)
 
-for i in $(seq 7);
-do
-export After_Date=`/usr/bin/date --date="$i days ago" +%F`
-k=$(expr $i - 1)
-export Until_Date=`/usr/bin/date --date="$k days ago" +%F`
-echo "====================" >> $1;
-echo "     $Until_Date    " >> $1;
-echo "====================" >> $1;
-while read path;
-do
-    # https://www.cyberciti.biz/faq/unix-linux-bash-script-check-if-variable-is-empty/
-    Git_log=`git --git-dir ./${path}/.git log --after=$After_Date --until=$Until_Date --pretty=tformat:"%h  %s  [%an]" --abbrev-commit --abbrev=7`
-        [ -n "$Git_log" ] && {
-            printf '\n   * '; echo "$path"
-            echo "$Git_log"
-        } >> $1;
-done < ./.repo/project.list;
+while read -r path; do
+    path=${path%/}
+    git -C "./$path" log --no-merges --since="$since 00:00" \
+        --date=format-local:%F --abbrev=7 \
+        --pretty=tformat:"%cd%x09$path%x09%h  %s  [%an]" 2>/dev/null
+done < ./.repo/project.list > "$tmp"
 
-echo "" >> $1;
-done
+# Newest day first; keep projects together within a day.
+sort -s -t "$(printf '\t')" -k1,1r -k2,2 "$tmp" | awk -F '\t' '
+    $1 != day {
+        if (NR > 1) print ""
+        print "===================="
+        print "     " $1
+        print "===================="
+        day = $1; proj = ""
+    }
+    $2 != proj { printf "\n   * %s\n", $2; proj = $2 }
+    {
+        line = $3
+        for (i = 4; i <= NF; i++) line = line "\t" $i
+        print line
+    }
+' > "$out"
 
-sed -i 's/[/]$//' $1
+rm -f "$tmp"
