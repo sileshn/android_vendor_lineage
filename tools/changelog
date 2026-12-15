@@ -5,7 +5,9 @@
 
 out=$1
 days=${CHANGELOG_DAYS:-7}
-since=$(date --date="$((days - 1)) days ago" +%F)
+# Runs under kati's restricted PATH, where date is toybox: no --date and
+# no "N days ago" parsing, so do the arithmetic and pass @epoch instead.
+since=$(date -d "@$(($(date +%s) - (days - 1) * 86400))" +%F)
 tmp=$(mktemp)
 
 while read -r path; do
