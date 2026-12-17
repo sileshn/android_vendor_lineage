@@ -20,6 +20,11 @@
 #
 #   TARGET_KERNEL_SOURCE               = Kernel source dir, optional, defaults
 #                                          to kernel/$(TARGET_DEVICE_DIR)
+#   TARGET_KERNEL_HEADERS_SOURCE       = Dir whose Makefile's headers_install target
+#                                          generates the kernel headers, optional,
+#                                          defaults to $(TARGET_KERNEL_SOURCE). For
+#                                          a kernel newer than the UAPI the vendor
+#                                          userspace was built against.
 #   TARGET_KERNEL_ARCH                 = Kernel Arch
 #
 #   TARGET_KERNEL_CLANG_VERSION        = Clang prebuilts version, optional, defaults to clang-stable
@@ -58,6 +63,7 @@ BUILD_TOP := $(abspath .)
 
 TARGET_AUTO_KDIR := $(shell echo $(TARGET_DEVICE_DIR) | sed -e 's/^device/kernel/g')
 TARGET_KERNEL_SOURCE ?= $(TARGET_AUTO_KDIR)
+TARGET_KERNEL_HEADERS_SOURCE ?= $(TARGET_KERNEL_SOURCE)
 
 ifeq ($(TARGET_NO_KERNEL),true)
     INLINE_KERNEL_BUILDING := false
