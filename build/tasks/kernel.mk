@@ -555,6 +555,7 @@ $(KERNEL_CONFIG): $(KERNEL_CONFIG_STAMP)
 # doesn't allow FORCE here) but only rewritten when something changed, and with
 # .KATI_RESTAT an unchanged stamp doesn't rerun the kernel step. A source tree that
 # isn't a git checkout gets a new stamp every time, so it always rebuilds as before.
+KERNEL_SRC_STAMP_EXTRA_DIRS := $(foreach p,$(TARGET_KERNEL_EXT_MODULES),$(TARGET_KERNEL_EXT_MODULE_ROOT)/$(word 1,$(subst :, ,$(p)))) $(TARGET_KERNEL_SRC_STAMP_EXTRA_DIRS)
 KERNEL_SRC_STAMP := $(KERNEL_OUT)/.android_source_stamp
 $(KERNEL_SRC_STAMP): $(BUILD_DATETIME_FILE) | $(KERNEL_OUT)
 	$(hide) tmp=$@.tmp; \
@@ -563,6 +564,16 @@ $(KERNEL_SRC_STAMP): $(BUILD_DATETIME_FILE) | $(KERNEL_OUT)
 		git -C $(KERNEL_SRC) rev-parse HEAD 2>/dev/null; \
 		git -C $(KERNEL_SRC) status --porcelain -uno 2>/dev/null; \
 		git -C $(KERNEL_SRC) diff HEAD 2>/dev/null | git hash-object --stdin; \
+		for d in $(KERNEL_SRC_STAMP_EXTRA_DIRS); do \
+			echo "extra:$$d"; \
+			if git -C "$$d" rev-parse --git-dir >/dev/null 2>&1; then \
+				git -C "$$d" log -1 --format=%H -- . 2>/dev/null; \
+				git -C "$$d" status --porcelain -uno -- . 2>/dev/null; \
+				git -C "$$d" diff HEAD -- . 2>/dev/null | git hash-object --stdin; \
+			else \
+				date +%s%N; \
+			fi; \
+		done; \
 		echo '$(subst ','\'',$(KERNEL_MAKE_FLAGS) $(KERNEL_CROSS_COMPILE) $(KERNEL_CLANG_TRIPLE) $(KERNEL_CC))'; \
 	} > $$tmp; \
 	if diff -q $$tmp $@ >/dev/null 2>&1; then rm -f $$tmp; else mv -f $$tmp $@; fi
