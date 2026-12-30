@@ -555,7 +555,7 @@ $(KERNEL_CONFIG): $(KERNEL_CONFIG_STAMP)
 # doesn't allow FORCE here) but only rewritten when something changed, and with
 # .KATI_RESTAT an unchanged stamp doesn't rerun the kernel step. A source tree that
 # isn't a git checkout gets a new stamp every time, so it always rebuilds as before.
-KERNEL_SRC_STAMP_EXTRA_DIRS := $(foreach p,$(TARGET_KERNEL_EXT_MODULES),$(TARGET_KERNEL_EXT_MODULE_ROOT)/$(word 1,$(subst :, ,$(p)))) $(TARGET_KERNEL_SRC_STAMP_EXTRA_DIRS)
+KERNEL_SRC_STAMP_EXTRA_DIRS := $(foreach p,$(TARGET_KERNEL_EXT_MODULES),$(TARGET_KERNEL_EXT_MODULE_ROOT)/$(word 1,$(subst :, ,$(p))))
 KERNEL_SRC_STAMP := $(KERNEL_OUT)/.android_source_stamp
 $(KERNEL_SRC_STAMP): $(BUILD_DATETIME_FILE) | $(KERNEL_OUT)
 	$(hide) tmp=$@.tmp; \
